@@ -1,0 +1,16 @@
+Data Engineer (m/f/d)
+Globex Retail — Remote (EU)
+
+We're looking for a Data Engineer to join our analytics platform team at Globex Retail (a fictional company).
+
+Your profile:
+• Solid experience with Python and SQL
+• Experience building ETL pipelines with Airflow or dbt
+• Experience with Snowflake or BigQuery
+• Good communication skills in English
+
+Bonus points:
+• Experience with Spark
+• Knowledge of German
+
+Application: Please apply with your CV only — no cover letter needed. A short motivation in the application form (max. 500 characters) is welcome.

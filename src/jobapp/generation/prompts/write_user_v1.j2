@@ -1,0 +1,28 @@
+FACTS (the only things known about the candidate):
+{{ facts }}
+
+TARGET: {{ title or "the advertised position" }} at {{ company or "the company" }}
+
+REQUIREMENT ANALYSIS (verified; do not upgrade any coverage):
+{% for g in gaps -%}
+{{ g.req_id }} [{{ g.coverage.value }}] {{ g.requirement_text }}{% if g.fact_ids %} -> {{ g.fact_ids | join(", ") }}{% endif %}
+{% endfor %}
+<job_posting>
+{{ posting }}
+</job_posting>
+
+Write the {{ "text for a short application-form message" if mode == "message" else "body of a cover letter" }}.
+- Tone: {{ tone }}. Length: {{ length_instruction }}.
+- Do NOT write a salutation ("Dear ..."), sign-off, name, date or contact details. They are added automatically.
+- Lead with the achievements that best match the met requirements.
+- Return paragraphs made of sentences. For every sentence set:
+  - kind "claim" for any statement about the candidate's experience, skills or results; fact_ids must list every fact used.
+  - kind "generic" for motivation, interest in the company or courtesy; it must not contain facts about the candidate.
+  - kind "gap" for an honest sentence about a not_covered requirement.
+  - kind "placeholder" for a [[...]] marker the candidate must fill in.
+- Gap instruction: {{ gap_instruction }}
+{% if feedback %}
+Your previous draft broke the rules:
+{{ feedback }}
+Rewrite the text. Remove or fix every listed problem and only use FACTS.
+{% endif %}

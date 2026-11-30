@@ -1,0 +1,16 @@
+FACTS (the only things known about the candidate):
+{{ facts }}
+
+REQUIREMENTS from the job posting:
+{% for r in requirements -%}
+{{ r.req_id }} ({{ r.kind }}): {{ r.text }}
+{% endfor %}
+<job_posting>
+{{ posting }}
+</job_posting>
+
+Task: for EVERY requirement ID above decide the coverage:
+- "met": FACTS clearly show it.
+- "partial": FACTS show something related, but not all of it.
+- "not_covered": FACTS do not show it.
+List the fact IDs that support the verdict (empty list for not_covered) and give one short rationale.

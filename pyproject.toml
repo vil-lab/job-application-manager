@@ -1,0 +1,107 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jobapp"
+version = "0.1.0"
+description = "Local-first job application tracker and grounded cover letter generator"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Job Application Manager contributors" }]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "sqlalchemy>=2.0.30",
+    "alembic>=1.13",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "platformdirs>=4.2",
+    "typer>=0.12",
+    "jinja2>=3.1",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "langdetect>=1.0.9",
+    "python-docx>=1.1",
+    "reportlab>=4.2",
+    "nicegui>=2.10",
+    "anthropic>=0.40",
+    "google-genai>=1.0",
+    "ollama>=0.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.17",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "hypothesis>=6.115",
+    "pre-commit>=4.0",
+    "pypdf>=5.0",
+    "types-PyYAML",
+]
+build = [
+    "pyinstaller>=6.10",
+]
+
+[project.scripts]
+jobapp = "jobapp.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jobapp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples" = "jobapp/_examples"
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "N", "C4", "PTH", "TID"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # allow typographic quotes/dashes in letter text
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["N802", "N806"]
+"src/jobapp/db/migrations/**" = ["N999", "E501"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+check_untyped_defs = true
+exclude = ["src/jobapp/db/migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["jobapp.domain.*", "jobapp.services.*", "jobapp.generation.*"]
+strict = true
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m 'not llm'"
+markers = [
+    "llm: real-provider evaluation tests (network/local model required, excluded by default)",
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::DeprecationWarning:langdetect.*"]
+
+[tool.coverage.run]
+source = ["jobapp"]
+omit = ["src/jobapp/db/migrations/*", "src/jobapp/ui/*"]

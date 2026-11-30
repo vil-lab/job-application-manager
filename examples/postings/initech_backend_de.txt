@@ -1,0 +1,17 @@
+Backend-Entwickler (m/w/d) Python
+Initech Software GmbH (fiktives Unternehmen) – Berlin
+
+Deine Aufgaben
+- Entwicklung von REST-APIs mit Python und Django
+- Betrieb unserer Services mit Docker
+
+Dein Profil
+- Mehrjährige Erfahrung mit Python
+- Erfahrung mit Django oder FastAPI
+- Kenntnisse in PostgreSQL
+- Sehr gute Deutschkenntnisse
+
+Wünschenswert
+- Erfahrung mit Kubernetes
+
+Bewerbung bitte mit Lebenslauf und Anschreiben.

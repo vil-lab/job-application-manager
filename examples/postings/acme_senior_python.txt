@@ -1,0 +1,28 @@
+Senior Python Engineer
+Company: Acme Freight
+Location: Amsterdam, Netherlands (hybrid)
+
+About Acme Freight
+Acme Freight is a fictional logistics scale-up building the next generation of freight tracking.
+
+What you will do
+- Design and build backend services in Python
+- Improve the performance and reliability of our public APIs
+- Mentor other engineers
+
+Requirements
+- 5+ years of experience with Python
+- Experience with FastAPI or Django
+- Strong knowledge of PostgreSQL
+- Experience running services on Kubernetes
+- Experience with CI/CD pipelines
+
+Nice to have
+- Experience with Apache Kafka
+- Familiarity with Terraform
+- Experience with Redis
+
+Our stack: Python, FastAPI, PostgreSQL, Kubernetes, Kafka, Terraform, AWS
+
+How to apply
+Send your CV and a short cover letter via our careers page before 31 January.

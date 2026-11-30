@@ -1,0 +1,130 @@
+# Technology vocabulary used for posting parsing, fact selection and the grounding validator.
+# Format: Canonical|alias|alias      Lines starting with "!" are matched case-sensitively
+# (for names that are also common English words, e.g. Go, Rust, Spring, REST).
+# Languages
+Python
+Java
+JavaScript|JS
+TypeScript
+!Go|Golang
+!Rust
+C++|cpp
+C#|csharp
+.NET|dotnet|ASP.NET
+Kotlin
+!Swift
+Scala
+!Ruby
+PHP
+Elixir
+Haskell
+Perl
+SQL|T-SQL|PL/SQL
+NoSQL
+!Bash
+PowerShell
+HTML|HTML5
+CSS|CSS3
+Sass|SCSS
+!Dart
+# Web / backend frameworks
+Django|Django REST Framework|DRF
+FastAPI
+Flask
+!Spring|Spring Boot
+!React|React.js|ReactJS
+!Angular|AngularJS
+Vue|Vue.js|VueJS
+Svelte
+Next.js|NextJS
+Node.js|NodeJS
+Express.js
+Ruby on Rails|Rails
+Laravel
+Pydantic
+SQLAlchemy
+Celery
+GraphQL
+gRPC
+!REST|RESTful|REST API|REST APIs
+Tailwind|Tailwind CSS
+React Native
+!Flutter
+# Data / ML
+pandas
+NumPy
+scikit-learn|sklearn
+TensorFlow
+PyTorch
+!Spark|Apache Spark|PySpark
+!Kafka|Apache Kafka
+Airflow|Apache Airflow
+dbt
+!Flink|Apache Flink
+Hadoop
+!Hive|Apache Hive
+Databricks
+MLflow
+Kubeflow
+Tableau
+Power BI|PowerBI
+Looker
+!Excel|Microsoft Excel
+# Databases / storage
+PostgreSQL|Postgres
+MySQL
+MariaDB
+SQLite
+MongoDB|Mongo
+Redis
+Elasticsearch|OpenSearch
+Cassandra
+DynamoDB
+!Snowflake
+BigQuery
+Redshift
+ClickHouse
+RabbitMQ
+# Cloud / infrastructure
+AWS|Amazon Web Services
+Azure|Microsoft Azure
+GCP|Google Cloud|Google Cloud Platform
+Kubernetes|k8s
+Docker|Docker Compose
+Terraform
+Ansible
+!Helm
+OpenShift
+Jenkins
+GitHub Actions
+GitLab CI|GitLab CI/CD
+GitLab
+CircleCI
+Argo CD|ArgoCD
+Prometheus
+Grafana
+Datadog
+Linux
+Nginx
+AWS Lambda
+CloudFormation
+Pulumi
+Git
+Jira
+# Testing
+pytest
+Selenium
+Playwright
+Cypress
+!Jest
+# Practices / other
+CI/CD|CI pipeline|CI pipelines|continuous integration|continuous delivery
+Microservices|microservice
+TDD|test-driven development
+Scrum
+OAuth|OAuth2
+Salesforce
+SAP
+Figma
+iOS
+Android

@@ -1,0 +1,51 @@
+# `pre-commit install` installs every hook type below. Checks run before each commit; the
+# executable is rebuilt after commits, merges/pulls, checkouts and rebases (see build-exe).
+default_install_hook_types: [pre-commit, post-commit, post-merge, post-checkout, post-rewrite]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+      - id: ruff-format
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      # Public repo guard: databases, generated letters and anything under data/
+      # must never be committed. `language: fail` rejects any matching staged file.
+      - id: forbid-personal-data
+        name: forbid personal data files (*.db, *.docx, *.pdf, data/, exports/)
+        language: fail
+        entry: "Personal data files must not be committed (see README > Privacy)."
+        files: '(\.(db|db-wal|db-shm|sqlite3?|docx|pdf)$)|(^(data|exports|backups)/)|(^\.env$)'
+
+      # Keep dist/jobapp.exe in sync with the code. No-op when nothing that goes into the
+      # executable changed; set JOBAPP_SKIP_EXE_BUILD=1 to skip once.
+      - id: build-exe
+        name: rebuild dist/jobapp.exe if the app changed
+        language: python
+        entry: python packaging/build_exe.py
+        pass_filenames: false
+        always_run: true
+        verbose: true
+        stages: [post-commit, post-merge, post-checkout, post-rewrite]

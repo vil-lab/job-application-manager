@@ -1,0 +1,117 @@
+# Example experience profile — FICTIONAL person and companies.
+# Copy this file somewhere OUTSIDE the repository, replace the content with your
+# own data, then import it:  jobapp import-profile path/to/my_profile.yaml
+#
+# Format notes
+# - Dates: "DD/MM/YYYY", or "MM/YYYY" / "YYYY" when the day is unknown (ISO
+#   "YYYY-MM-DD" also works). Omit `end` (or write "present") for a current job.
+# - Every achievement is a separate record with tags. The letter generator picks the
+#   most relevant achievements per job, and may only state facts written here.
+# - Write metrics exactly as you want them quoted ("40%", "3x", "1.2M").
+# - Skill `aliases` help matching postings that use other spellings (k8s, Postgres...).
+version: 1
+
+contact:
+  full_name: Alex Morgan
+  headline: Backend Engineer
+  email: alex.morgan@example.com
+  phone: "+00 000 000 000"
+  location: Rotterdam, Netherlands
+  github: https://github.com/example-alex
+  linkedin: https://www.linkedin.com/in/example-alex
+
+summary: >-
+  Backend engineer with a focus on Python services, data pipelines and reliable
+  APIs. Enjoys making systems faster and teams calmer.
+
+preferences:
+  tone: professional        # professional | warm | enthusiastic | concise
+  length: standard          # short | standard
+  language: en
+  gap_handling: honest_sentence   # honest_sentence | placeholder | omit
+  signature: Alex Morgan
+
+experience:
+  - company: Northwind Logistics
+    role: Senior Backend Engineer
+    location: Rotterdam, Netherlands
+    start: "2021-03"
+    employment_type: full-time
+    description: Shipment tracking platform used by 300 enterprise customers.
+    achievements:
+      - text: Cut the p95 latency of the shipment tracking API by 40% by introducing Redis caching and query tuning in PostgreSQL.
+        metric: "40%"
+        tags: [performance, python, redis, postgresql, api]
+      - text: Led the migration of 12 services from a monolith to FastAPI microservices running on Docker.
+        metric: "12 services"
+        tags: [python, fastapi, microservices, docker, leadership, architecture]
+      - text: Introduced contract tests and a CI pipeline in GitHub Actions, reducing production incidents from 9 to 2 per quarter.
+        metric: "9 to 2"
+        tags: [testing, ci-cd, github-actions, reliability]
+      - text: Mentored 3 junior engineers through structured code reviews and pairing sessions.
+        metric: "3 engineers"
+        tags: [mentoring, leadership, code-review]
+
+  - company: Bluefin Analytics
+    role: Python Developer
+    location: Utrecht, Netherlands
+    start: "2018-06"
+    end: "2021-02"
+    employment_type: full-time
+    achievements:
+      - text: Built an ETL pipeline in Python and Apache Airflow that processed 5 million records per day.
+        metric: "5 million records/day"
+        tags: [python, etl, airflow, data-engineering]
+      - text: Automated weekly client reporting with pandas, saving the analytics team 10 hours per week.
+        metric: "10 hours/week"
+        tags: [python, pandas, automation, reporting]
+      - text: Designed a REST API with Django REST Framework for internal dashboards.
+        tags: [python, django, api, rest]
+
+projects:
+  - name: tiny-feature-flags
+    description: Open-source feature flag library for Python.
+    url: https://github.com/example-alex/tiny-feature-flags
+    start: "2022-01"
+    achievements:
+      - text: Published an open-source feature flag library for Python that reached 400 GitHub stars.
+        metric: "400 stars"
+        tags: [open-source, python, library]
+
+achievements:
+  - text: Gave a talk on API caching strategies at a regional Python meetup.
+    tags: [speaking, community, performance]
+
+skills:
+  - { name: Python, category: language, level: expert, years: 8 }
+  - { name: SQL, category: language, level: advanced }
+  - { name: FastAPI, category: framework, level: advanced }
+  - { name: Django, category: framework, level: advanced }
+  - { name: PostgreSQL, category: platform, level: advanced, aliases: [Postgres] }
+  - { name: Redis, category: platform, level: intermediate }
+  - { name: Docker, category: tool, level: advanced }
+  - { name: Apache Airflow, category: tool, level: intermediate, aliases: [Airflow] }
+  - { name: GitHub Actions, category: tool, level: advanced }
+  - { name: pandas, category: framework, level: advanced }
+  - { name: AWS, category: platform, level: intermediate }
+  - { name: Code review, category: soft }
+
+education:
+  - institution: Example University of Applied Sciences
+    degree: BSc
+    field: Computer Science
+    start: "2014-09"
+    end: "2018-06"
+
+languages:
+  - { language: English, proficiency: C1 }
+  - { language: Dutch, proficiency: native }
+
+# Kept on your machine: never used in letters or sent to a language model.
+references:
+  - name: Jordan Example
+    job_title: Engineering Manager
+    company: Northwind Logistics
+    email: jordan.example@example.com
+    phone: "+31 6 0000 0000"
+    relation: Former manager
