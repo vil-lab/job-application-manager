@@ -1,4 +1,4 @@
-# jobapp — local-first job application tracker & honest cover letters
+# jobapp — local-first job application tracker & cover letters
 
 Apply for jobs faster without giving up control of your data or your honesty.
 
