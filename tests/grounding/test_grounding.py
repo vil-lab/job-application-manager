@@ -277,6 +277,14 @@ def test_edited_text_with_invented_fact_is_flagged(doc: ProfileDoc, job: JobCont
     assert "invented_skill" in codes
 
 
+def test_letter_header_lists_profile_links(doc: ProfileDoc, job: JobContext) -> None:
+    letter = generate_letter(doc, job, GenerationOptions(), today=TODAY).body_text
+    header = letter.split("\n\n", 1)[0].splitlines()
+    assert header[-1] == "linkedin.com/in/example-alex · github.com/example-alex"
+    message = GenerationOptions(mode=Mode.MESSAGE)
+    assert "github.com" not in generate_letter(doc, job, message, today=TODAY).body_text
+
+
 # --------------------------------------------------------------------------- template property
 
 _word = st.text(alphabet="abcdefghijklmnopqrstuvwxyz", min_size=3, max_size=9)

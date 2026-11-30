@@ -228,6 +228,17 @@ def _write(
     return _parse_paragraphs(raw)
 
 
+def profile_links(doc: ProfileDoc) -> list[str]:
+    """Website, LinkedIn and GitHub as short, readable URLs for the letter header."""
+    c = doc.contact
+    links = []
+    for url in (c.website, c.linkedin, c.github):
+        if url:
+            short = re.sub(r"^(https?://)?(www\.)?", "", url.strip(), flags=re.IGNORECASE)
+            links.append(short.rstrip("/"))
+    return links
+
+
 def assemble_letter(
     paragraphs: list[Paragraph],
     doc: ProfileDoc,
@@ -249,7 +260,7 @@ def assemble_letter(
         salutation = f"Dear {job.company} hiring team,"
     else:
         salutation = "Dear Hiring Manager,"
-    header = c.full_name + (f"\n{contact_line}" if contact_line else "")
+    header = "\n".join(x for x in (c.full_name, contact_line, " · ".join(profile_links(doc))) if x)
     dated = f"{today.day} {today:%B %Y}"
     return f"{header}\n\n{dated}\n\n{salutation}\n\n{body}\n\n{closing}"
 
@@ -338,7 +349,7 @@ def strip_letter_frame(text: str, doc: ProfileDoc) -> str:
     """Remove header, date, salutation and sign-off lines before validating edited text."""
     c = doc.contact
     identity = {x.strip().lower() for x in (c.full_name, doc.preferences.signature) if x}
-    contact_bits = [x for x in (c.email, c.phone, c.location) if x]
+    contact_bits = [x for x in (c.email, c.phone, c.location, *profile_links(doc)) if x]
     kept: list[str] = []
     for line in text.splitlines():
         stripped = line.strip()
