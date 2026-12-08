@@ -54,7 +54,7 @@ Override it with `JOBAPP_DATA_DIR` or `--data-dir`. The folder contains `jobapp.
 
 ## Install
 
-Requires **Python 3.11+**.
+Requires **Python 3.11+**. Node.js is only required to change or rebuild the React frontend.
 
 ```bash
 git clone https://github.com/<you>/job-application-manager.git
@@ -91,6 +91,8 @@ Build a single `jobapp.exe` that you can double-click or copy to any Windows mac
 
 ```bash
 uv sync --extra build
+npm ci --prefix frontend
+npm run build --prefix frontend
 uv run pyinstaller packaging/jobapp.spec --noconfirm --clean
 # -> dist/jobapp.exe   (about 60 MB; starts in a few seconds)
 ```
@@ -212,7 +214,11 @@ Migrations run automatically on start, after a timestamped backup.
 ```bash
 uv sync --extra dev
 uv run pre-commit install     # ruff, gitleaks and a guard against committing *.db/*.docx/*.pdf
-uv run pytest                 # unit, integration, grounding and UI smoke tests (no network)
+uv run pytest                 # unit, integration, grounding and API tests (no network)
+cd frontend
+npm ci
+npm run lint && npm test && npm run build
+cd ..
 uv run ruff check . && uv run ruff format --check . && uv run mypy src
 ```
 
@@ -229,4 +235,4 @@ keys, database encryption, email/calendar integration, multiple profiles, and a 
 
 [MIT](LICENSE). The bundled DejaVu Sans font is under its own free license
 (`src/jobapp/export/fonts/LICENSE-DejaVu.txt`). The bundled Plus Jakarta Sans UI font is under the
-SIL Open Font License (`src/jobapp/ui/static/fonts/OFL-PlusJakartaSans.txt`).
+SIL Open Font License (`frontend/public/fonts/OFL-PlusJakartaSans.txt`).

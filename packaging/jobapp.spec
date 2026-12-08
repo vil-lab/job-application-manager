@@ -8,7 +8,6 @@
 import argparse
 from pathlib import Path
 
-import nicegui
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy_metadata
 
 parser = argparse.ArgumentParser()
@@ -31,15 +30,21 @@ def tree(source: Path, target: str) -> list[tuple[str, str]]:
     return out
 
 
-datas = [(str(Path(nicegui.__file__).parent), "nicegui")]
-datas += tree(SRC / "db" / "migrations", "jobapp/db/migrations")
+datas = tree(SRC / "db" / "migrations", "jobapp/db/migrations")
 datas += tree(SRC / "generation" / "prompts", "jobapp/generation/prompts")
 datas += tree(SRC / "export" / "fonts", "jobapp/export/fonts")
 datas += tree(SRC / "resources", "jobapp/resources")
-datas += tree(SRC / "ui" / "static", "jobapp/ui/static")
+datas += tree(SRC / "frontend_dist", "jobapp/frontend_dist")
 datas += tree(ROOT / "examples", "jobapp/_examples")
 datas += collect_data_files("langdetect") + collect_data_files("docx")
-for dist in ("nicegui", "anthropic", "google-genai", "ollama", "pydantic", "fastapi"):
+for dist in (
+    "anthropic",
+    "google-genai",
+    "ollama",
+    "pydantic",
+    "fastapi",
+    "uvicorn",
+):
     datas += copy_metadata(dist)
 
 hiddenimports = [

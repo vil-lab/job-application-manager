@@ -17,6 +17,7 @@ Thanks for helping! This project handles personal career data, so privacy rules 
 
 ```bash
 uv sync --extra dev
+cd frontend && npm ci && cd ..
 uv run pre-commit install
 uv run pytest
 ```
@@ -30,6 +31,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv run mypy src
 uv run pytest --cov
+cd frontend && npm run lint && npm test && npm run build && cd ..
 ```
 
 ## Project layout
@@ -43,15 +45,18 @@ uv run pytest --cov
 | `src/jobapp/llm/` | `LLMProvider` protocol and adapters |
 | `src/jobapp/generation/` | Fact pack, selection, prompts, pipeline, validator, template mode |
 | `src/jobapp/export/` | DOCX / PDF / Markdown / text |
-| `src/jobapp/ui/` | NiceGUI pages and components; dark theme in `ui/theme.py` + `ui/static/theme.css` |
+| `src/jobapp/api/` | FastAPI routes, DTOs and local SPA host |
+| `frontend/` | React + TypeScript pages, shared components and tests |
+| `src/jobapp/frontend_dist/` | Production React build bundled into wheels and executables |
 | `packaging/` | PyInstaller spec, launcher, icon and `build_exe.py` (auto-rebuild of the executable) |
 
 ## Building the executable
 
-`uv sync --extra build`, then `uv run pyinstaller packaging/jobapp.spec --noconfirm --clean`.
+Use Node.js 22+, run `npm ci --prefix frontend`, `npm run build --prefix frontend`, then
+`uv sync --extra build` and `uv run pyinstaller packaging/jobapp.spec --noconfirm --clean`.
 The git hooks from `uv run pre-commit install` do this for you: `packaging/build_exe.py` runs
 after every commit, merge/pull, checkout and rebase. It rebuilds `dist/jobapp.exe` only when
-something in `src/jobapp`, `packaging`, `examples`, `pyproject.toml` or `uv.lock` changed. If you
+something in `src/jobapp`, `frontend`, `packaging`, `examples`, `pyproject.toml` or `uv.lock` changed. If you
 add another location that affects the build, add it to `INPUTS` in that script.
 If you add runtime files that are read from disk (templates, migrations, fonts, data) or
 modules that are only imported lazily, add them to `datas` / `hiddenimports` in

@@ -138,12 +138,12 @@ def run(
         typer.Option(help="Port for the local web UI (default: first free port from 8080)."),
     ] = None,
     native: Annotated[
-        bool, typer.Option(help="Open in a native window (needs pywebview).")
+        bool, typer.Option(help="Legacy native-window flag; opens the browser with React.")
     ] = False,
     show: Annotated[bool, typer.Option(help="Open the browser automatically.")] = True,
 ) -> None:
     """Start the local UI (binds to 127.0.0.1 only)."""
-    from jobapp.ui.app import find_free_port, run_ui
+    from jobapp.api.app import find_free_port, run_ui
 
     ctx = _ctx(data_dir, demo)
     run_ui(ctx, port=port or find_free_port(), native=native, show=show)

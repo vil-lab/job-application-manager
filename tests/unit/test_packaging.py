@@ -8,8 +8,8 @@ from types import ModuleType
 
 import pytest
 
+from jobapp.api.app import find_free_port
 from jobapp.config import _env_files
-from jobapp.ui.app import find_free_port
 
 
 def _load_build_exe() -> ModuleType:

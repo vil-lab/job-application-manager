@@ -32,7 +32,8 @@ dependencies = [
     "langdetect>=1.0.9",
     "python-docx>=1.1",
     "reportlab>=4.2",
-    "nicegui>=2.10",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
     "anthropic>=0.40",
     "google-genai>=1.0",
     "ollama>=0.4",
@@ -104,4 +105,4 @@ filterwarnings = ["ignore::DeprecationWarning:langdetect.*"]
 
 [tool.coverage.run]
 source = ["jobapp"]
-omit = ["src/jobapp/db/migrations/*", "src/jobapp/ui/*"]
+omit = ["src/jobapp/db/migrations/*"]

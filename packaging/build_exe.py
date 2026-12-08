@@ -27,9 +27,15 @@ ROOT = Path(__file__).resolve().parent.parent
 EXE_NAME = "jobapp.exe" if os.name == "nt" else "jobapp"
 FINGERPRINT_FILE = ".jobapp-build-fingerprint"
 # Everything that ends up in (or decides the contents of) the executable.
-INPUTS = ("src/jobapp", "packaging", "examples", "pyproject.toml", "uv.lock")
-IGNORED_DIRS = {"__pycache__", ".mypy_cache", ".pytest_cache", ".ruff_cache"}
-IGNORED_SUFFIXES = {".pyc", ".pyo"}
+INPUTS = ("src/jobapp", "frontend", "packaging", "examples", "pyproject.toml", "uv.lock")
+IGNORED_DIRS = {
+    "__pycache__",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "node_modules",
+}
+IGNORED_SUFFIXES = {".pyc", ".pyo", ".tsbuildinfo"}
 
 
 def log(message: str) -> None:
@@ -109,6 +115,17 @@ def pyinstaller_command(root: Path) -> list[str]:
 
 
 def build(root: Path) -> None:
+    frontend = root / "frontend"
+    npm = shutil.which("npm")
+    if npm:
+        log("Building the React frontend...")
+        subprocess.run([npm, "ci"], cwd=frontend, check=True)
+        subprocess.run([npm, "run", "build"], cwd=frontend, check=True)
+    elif not (root / "src" / "jobapp" / "frontend_dist" / "index.html").is_file():
+        raise RuntimeError(
+            "npm is unavailable and no prebuilt React assets were found. "
+            "Install Node.js 22+ and run `npm ci && npm run build` in frontend/."
+        )
     dist = root / "dist"
     exe = dist / EXE_NAME
     command = [
@@ -152,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
     except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
         log(f"Build FAILED: {exc}")
         return 1
-    (ROOT / "dist" / FINGERPRINT_FILE).write_text(current + "\n", encoding="utf-8")
+    (ROOT / "dist" / FINGERPRINT_FILE).write_text(fingerprint(ROOT) + "\n", encoding="utf-8")
     log(f"dist/{EXE_NAME} rebuilt and up to date.")
     return 0
 

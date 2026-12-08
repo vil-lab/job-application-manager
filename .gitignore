@@ -51,7 +51,6 @@ venv/
 .coverage.*
 coverage.xml
 htmlcov/
-.nicegui/
 .cache/
 
 # Logs
